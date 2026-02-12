@@ -1,0 +1,70 @@
+
+auth.py file
+
+from .utils import hash_password
+
+
+def register():
+    username = input("Enter your username: ").strip().lower()
+    password = input("Enter your password: ").strip()
+
+    if not username or not password:
+        print("Username and password cannot be empty.")
+        return
+    
+    if len(password) <6:
+        print("Password must be at least 6 characters long.")
+        return
+    
+    hashed_password = hash_password(password)
+
+    print("password hashed: ", hashed_password)
+    print("Registration successful!")
+
+
+def login():
+    print("login selected")
+
+
+
+main.py file
+
+from app.auth import register, login
+
+running = True
+while running:
+
+    print("---User Authentication System---")
+    print()
+    print("1. Register")
+    print("2. Login")
+    print("3. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        register()
+
+    elif choice == "2":
+        login()
+
+    elif choice == "3":
+        print("Exiting the program...")
+        running = False
+    
+    else:
+        print("Invalid choice. Please try again.")
+        
+
+utils.py file
+
+import bcrypt
+
+def hash_password(password: str) -> bytes:
+    return bcrypt.hashpw(password.encode(), bcrypt.gensalt())
+
+def verify_password(password: str, hashed: bytes) -> bool:
+    return bcrypt.checkpw(password.encode(), hashed)
+
+
+
